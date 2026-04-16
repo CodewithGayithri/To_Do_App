@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Todo App</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: linear-gradient(to right, #5f9cff, #6be5c8);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .container {
+            background: white;
+            padding: 20px;
+            width: 350px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        h2 {
+            text-align: center;
+        }
+
+        input {
+            width: 70%;
+            padding: 8px;
+        }
+
+        button {
+            padding: 8px;
+            background: purple;
+            color: white;
+            border: none;
+            border-radius: 5px;
+        }
+
+        li {
+            margin-top: 10px;
+            background: #f1f1f1;
+            padding: 8px;
+            border-radius: 5px;
+        }
+
+        a {
+            float: right;
+            color: red;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+<div class="container">
+    <h2>Todo App</h2>
+
+    <form method="post">
+        {% csrf_token %}
+        <input type="text" name="title" placeholder="Add task">
+        <button type="submit">+</button>
+    </form>
+
+    <ul>
+        {% for task in tasks %}
+            <li>
+                {{ task.title }}
+                <a href="/delete/{{ task.id }}/">Delete</a>
+            </li>
+        {% endfor %}
+    </ul>
+</div>
+</body>
+</html>
